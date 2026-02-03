@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TjTouge - Domina la Montaña</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f172a;
+            overflow-x: hidden;
+        }
+        .font-jp {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        
+        /* Topographic Map Background Pattern */
+        .topography-bg {
+            background-color: #050505;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23334155' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Scanline effect for JDM Vibe */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .neon-text-red {
+            text-shadow: 0 0 10px rgba(244, 63, 94, 0.7), 0 0 20px rgba(244, 63, 94, 0.5);
+        }
+        
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jdm: {
+                            red: '#F43F5E', // Inspired by Rising Sun / Brake lights
+                            dark: '#0f172a',
+                            subaru: '#1c4699', // Inspired by 22B
+                            purple: '#6d28d9', // Night vibes
+                            gold: '#fbbf24' // Rim color
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-white antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-white/10 bg-[#0f172a]/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="map-pin" class="text-jdm-red h-8 w-8"></i>
+                    <span class="text-2xl font-black tracking-tighter">TJ<span class="text-jdm-red">TOUGE</span></span>
+                    <span class="hidden md:block font-jp text-sm text-gray-400 ml-2">峠プロジェクト</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" class="hover:text-jdm-red transition-colors px-3 py-2 rounded-md text-sm font-medium">Rutas</a>
+                        <a href="#" class="hover:text-jdm-red transition-colors px-3 py-2 rounded-md text-sm font-medium">Ranking</a>
+                        <a href="#" class="hover:text-jdm-red transition-colors px-3 py-2 rounded-md text-sm font-medium">Seguridad</a>
+                        <a href="#" class="bg-jdm-red hover:bg-red-600 text-white px-5 py-2 rounded-full font-bold transition-transform hover:scale-105">Descargar App</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none transition-colors">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0f172a] absolute w-full left-0 glass-panel">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" class="text-gray-300 hover:text-white hover:bg-white/10 block px-3 py-4 rounded-md text-base font-bold border-b border-white/5">Rutas</a>
+                <a href="#" class="text-gray-300 hover:text-white hover:bg-white/10 block px-3 py-4 rounded-md text-base font-bold border-b border-white/5">Ranking</a>
+                <a href="#" class="text-gray-300 hover:text-white hover:bg-white/10 block px-3 py-4 rounded-md text-base font-bold border-b border-white/5">Seguridad</a>
+                <a href="#" class="text-jdm-red hover:bg-jdm-red/10 block px-3 py-4 rounded-md text-base font-black uppercase tracking-wider">Descargar App</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden topography-bg">
+        <!-- Overlay Gradients -->
+        <div class="absolute inset-0 bg-gradient-to-t from-jdm-dark via-jdm-dark/80 to-transparent z-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-jdm-dark via-transparent to-jdm-dark/40 z-0"></div>
+        
+        <!-- Animated "Road" or Abstract shape behind -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-jdm-red/20 rounded-full blur-[100px] z-0"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-jdm-red/50 bg-jdm-red/10 text-jdm-red text-xs font-bold uppercase tracking-widest mb-6">
+                <span class="w-2 h-2 rounded-full bg-jdm-red animate-pulse"></span>
+                Beta Disponible en Tijuana
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-black mb-4 tracking-tight leading-none">
+                DOMINA EL <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-jdm-red via-orange-500 to-yellow-500 neon-text-red">TOUGE</span> URBANO
+            </h1>
+            
+            <p class="mt-4 text-lg md:text-xl text-gray-300 font-light max-w-2xl mx-auto mb-10">
+                Descubre las rutas más técnicas de Baja California. Conducción segura, comunidad verificada y el espíritu del JDM en cada curva.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="{{ url_for('map_view') }}">
+                    <button class="group relative px-8 py-4 bg-jdm-red text-white font-bold text-lg rounded-full overflow-hidden transition-transform hover:scale-105 shadow-[0_0_20px_rgba(244,63,94,0.5)]">
+                        <span class="relative z-10 flex items-center gap-2">
+                            EXPLORAR MAPA 
+                            <i data-lucide="arrow-right" class="group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-red-600 to-orange-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </button>
+                </a>
+                
+                <button class="px-8 py-4 glass-panel text-white font-bold text-lg rounded-full hover:bg-white/10 transition-colors flex items-center gap-2 border border-white/20">
+                    <i data-lucide="play-circle" class="text-white"></i>
+                    Ver Demo
+                </button>
+            </div>
+        </div>
+
+        <!-- Decorative Kanji Background -->
+        <div class="absolute bottom-10 right-0 text-[10rem] md:text-[20rem] font-jp font-bold text-white/5 pointer-events-none select-none leading-none z-0">
+            ドリフト
+        </div>
+    </header>
+
+    <!-- Features / Value Prop -->
+    <section class="py-20 bg-jdm-dark relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1: Safety (Silvia S15 vibe - Precision) -->
+                <div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 border-t-4 border-jdm-red">
+                    <div class="bg-jdm-red/20 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="shield-check" class="text-jdm-red w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Rutas Seguras Verificadas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Inspirado en el manejo preciso del <span class="text-white font-bold">S15</span>. Mapeamos baches, tráfico y condiciones en tiempo real para que tu única preocupación sea la línea perfecta, no la seguridad.
+                    </p>
+                </div>
+
+                <!-- Feature 2: Adventure (Subaru 22B vibe - Rally/Terrain) -->
+                <div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 border-t-4 border-jdm-subaru">
+                    <div class="bg-jdm-subaru/20 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="mountain" class="text-jdm-subaru w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Topografía Detallada</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Con el espíritu Rally del <span class="text-white font-bold">22B</span>. Visualiza elevaciones y curvas cerradas antes de llegar. El mapa topográfico te prepara para cualquier desafío en las colinas de Tj.
+                    </p>
+                </div>
+
+                <!-- Feature 3: Performance (Supra vibe - Power) -->
+                <div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 border-t-4 border-jdm-gold">
+                    <div class="bg-yellow-500/20 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="users" class="text-yellow-500 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Comunidad JDM</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Legendario como el <span class="text-white font-bold">MK4</span>. Conecta con otros entusiastas, organiza meets responsables y comparte tus mejores tiempos en el leaderboard local.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Preview Section -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-jdm-dark via-gray-900 to-jdm-dark"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center gap-12">
+            
+            <div class="w-full md:w-1/2">
+                <h2 class="text-3xl md:text-5xl font-black mb-6">TU COPILOTO DIGITAL</h2>
+                <div class="w-20 h-1 bg-jdm-red mb-6"></div>
+                <p class="text-gray-300 mb-6 text-lg">
+                    TjTouge no fomenta las carreras ilegales, fomentamos la <span class="text-white font-bold">técnica</span>. Nuestra app te ayuda a entender la física de tu auto y la geografía de la carretera.
+                </p>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center gap-3">
+                        <i data-lucide="check-circle" class="text-green-500"></i>
+                        <span>Alertas de tráfico en vivo</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i data-lucide="check-circle" class="text-green-500"></i>
+                        <span>Modo nocturno de alto contraste</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i data-lucide="check-circle" class="text-green-500"></i>
+                        <span>Puntos de encuentro seguros</span>
+                    </li>
+                </ul>
+                <button class="text-jdm-red font-bold hover:text-white transition-colors flex items-center gap-2 group">
+                    Leer manifiesto de seguridad <i data-lucide="arrow-right" class="group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- Mockup Visual -->
+            <div class="w-full md:w-1/2 flex justify-center">
+                <div class="relative w-72 h-[500px] bg-black rounded-[3rem] border-8 border-gray-800 shadow-2xl overflow-hidden ring-1 ring-white/20">
+                    <!-- Screen Content -->
+                    <div class="absolute inset-0 bg-gray-900 flex flex-col">
+                        <!-- Header -->
+                        <div class="h-14 bg-black/50 flex items-center justify-between px-4 pt-4">
+                            <i data-lucide="menu" class="w-5 h-5 text-white"></i>
+                            <span class="font-bold text-sm tracking-widest text-jdm-red">TJTOUGE</span>
+                            <i data-lucide="user" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <!-- Map Area (Fake) -->
+                        <div class="flex-1 relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(#333 1px, transparent 1px); background-size: 20px 20px;"></div>
+                            <!-- Route Line -->
+                            <svg class="absolute inset-0 w-full h-full text-jdm-red drop-shadow-[0_0_8px_rgba(244,63,94,0.8)]" fill="none" stroke="currentColor" stroke-width="4">
+                                <path d="M50 400 Q 100 350, 80 300 T 150 200 T 100 100" />
+                            </svg>
+                            <!-- Waypoints -->
+                            <div class="absolute top-[100px] left-[100px] w-4 h-4 bg-white rounded-full border-2 border-jdm-red shadow-[0_0_10px_white]"></div>
+                            
+                            <!-- Floating Card -->
+                            <div class="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <p class="text-xs text-gray-400">Ruta Actual</p>
+                                        <p class="font-bold text-sm">Playas de Tijuana - Cuesta</p>
+                                    </div>
+                                    <div class="bg-jdm-red px-2 py-1 rounded text-xs font-bold">LIVE</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-2xl font-black tracking-tighter text-white">TJ<span class="text-jdm-red">TOUGE</span></span>
+                    <p class="text-gray-500 text-sm mt-2">© 2026 Tijuana Touge Project. <br>Maneja con responsabilidad.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Init Icons & Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
