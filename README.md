@@ -3,7 +3,8 @@ _Actividad 5: Integración Final y el README Maestro_
 
 ## Nombre y Slogan
 TjTouge: Domina el Touge urbano.
-[Enlace a la app en vivo](https://skskronos.pythonanywhere.com/)
+
+#### [Enlace a la app en vivo](https://skskronos.pythonanywhere.com/)
 ## Pasos a seguir
 1. Crear un entorno virtual con python con el comando: `python -m venv entorno`.
 2. Entra a la carpeta `entorno/`.
